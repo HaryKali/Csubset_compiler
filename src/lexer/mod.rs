@@ -72,6 +72,7 @@ impl Lexer {
         let mut tokens = Vec::new();
         let mut errors = Vec::new();
         
+        // 逻辑有点问题？要继续处理不是直接报错？
         match SysYParser::parse(Rule::program, input) {
             Ok(pairs) => {
                 for pair in pairs {
@@ -84,22 +85,74 @@ impl Lexer {
                                         tokens.push(token_with_pos);
                                     }
                                     Rule::WHITESPACE | Rule::COMMENT => {
-                                        // 忽略空白字符和注释
+
                                     }
                                     _ => {
-                                        // 处理其他规则
                                     }
                                 }
                             }
                         }
                         _ => {
-                            // 处理其他规则
                         }
                     }
                 }
             }
             Err(pest_error) => {
-                // 处理词法错误
+                //直接遍历访问，之后记得优化
+                let mut current_input = input;
+                let mut pos = 0;
+                
+                while !current_input.is_empty() {
+                    match SysYParser::parse(Rule::token, current_input) {
+                        Ok(mut pairs) => {
+                            if let Some(pair) = pairs.next() {
+                                let span = pair.as_span();
+                                let consumed = span.end() - span.start();
+                                
+                                let mut line = 1;
+                                let mut column = 1;
+                                for (i, ch) in input[..pos].char_indices() {
+                                    if ch == '\n' {
+                                        line += 1;
+                                        column = 1;
+                                    } else {
+                                        column += 1;
+                                    }
+                                }
+                                
+                                let text = pair.as_str().to_string();
+                                let token = Self::parse_token(pair);
+                                let token_with_pos = TokenWithPos {
+                                    token,
+                                    line,
+                                    column,
+                                    text,
+                                };
+                                tokens.push(token_with_pos);
+                                
+                                pos += consumed;
+                                current_input = &input[pos..];
+                            } else {
+                                if let Some(ch) = current_input.chars().next() {
+                                    pos += ch.len_utf8();
+                                    current_input = &input[pos..];
+                                } else {
+                                    break;
+                                }
+                            }
+                        }
+                        Err(_) => {
+                    
+                            if let Some(ch) = current_input.chars().next() {
+                                pos += ch.len_utf8();
+                                current_input = &input[pos..];
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+                
                 let (line, column) = match pest_error.location {
                     pest::error::InputLocation::Pos(pos) => {
                         let mut line = 1;
@@ -337,7 +390,7 @@ impl Token {
             
             Token::Ident(name) => format!("IDENT {}", name),
             Token::IntegerConst(value) => {
-                // 处理八进制和十六进制数字，转换为十进制
+                // 规则要求统一10进制表示！！！
                 if value.starts_with("0x") || value.starts_with("0X") {
                     if let Ok(num) = i64::from_str_radix(&value[2..], 16) {
                         format!("INTEGER_CONST {}", num)
