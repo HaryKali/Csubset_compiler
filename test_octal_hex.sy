@@ -1,0 +1,6 @@
+int main() {
+    int x = 0002;
+    int y = 0x00003;
+    int 2i = 08;
+    return 0;
+}
