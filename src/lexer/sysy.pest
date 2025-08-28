@@ -11,7 +11,7 @@ BREAK = { "break" }
 CONTINUE = { "continue" }
 RETURN = { "return" }
 
-// 运算符
+// 算符
 PLUS = { "+" }
 MINUS = { "-" }
 MUL = { "*" }
@@ -28,7 +28,7 @@ NOT = { "!" }
 AND = { "&&" }
 OR = { "||" }
 
-// 分隔符
+// 各种括号
 L_PAREN = { "(" }
 R_PAREN = { ")" }
 L_BRACE = { "{" }
@@ -38,10 +38,10 @@ R_BRACKT = { "]" }
 COMMA = { "," }
 SEMICOLON = { ";" }
 
-// 标识符：以下划线或字母开头，仅包含下划线、英文字母大小写、阿拉伯数字
+// 标识符规则：以下划线或字母开头，仅包含下划线、英文字母大小写、阿拉伯数字
 IDENT = { ("_" | ASCII_ALPHA) ~ ("_" | ASCII_ALPHANUMERIC)* }
 
-// 数字常量：十进制数、八进制数、十六进制数
+// 数字常量规则：十进制数、八进制数、十六进制数
 INTEGER_CONST = { 
     "0x" ~ ASCII_HEX_DIGIT+ |
     "0X" ~ ASCII_HEX_DIGIT+ |
@@ -66,5 +66,5 @@ token = {
     INTEGER_CONST | IDENT
 }
 
-// 程序由词法单元组成
+// 程序本身
 program = { SOI ~ (token | WHITESPACE | COMMENT)* ~ EOI }

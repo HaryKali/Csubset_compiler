@@ -20,16 +20,15 @@ fn main() {
     let content = match fs::read_to_string(filename) {
         Ok(content) => content,
         Err(e) => {
-            eprintln!("文件爆了 '{}': {}", filename, e);
+            eprintln!("Cant read file!!!! '{}': {}", filename, e);
             process::exit(1);
         }
     };
     
-    // 创建词法分析器
     let mut lexer = match Lexer::new(&content) {
         Ok(lexer) => lexer,
         Err(e) => {
-            eprintln!("词法分析错误: {}", e);
+            eprintln!("Lexer_error!!!!!: {}", e);
             process::exit(1);
         }
     };
@@ -41,7 +40,6 @@ fn main() {
         process::exit(1);
     }
     
-    // 输出所有词法单元
     while let Some(token_with_pos) = lexer.next() {
         let token_str = token_with_pos.token.to_string();
         eprintln!("{} at Line {}.", token_str, token_with_pos.line);
