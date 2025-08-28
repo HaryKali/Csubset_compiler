@@ -36,7 +36,7 @@ fn main() {
     
     if lexer.has_errors() {
         for error in lexer.errors() {
-            println!("Error type A at Line {}:{}", error.line, error.message);
+            eprintln!("Error type A at Line {}: {}", error.line, error.message);
         }
         process::exit(1);
     }
@@ -44,7 +44,7 @@ fn main() {
     // 输出所有词法单元
     while let Some(token_with_pos) = lexer.next() {
         let token_str = token_with_pos.token.to_string();
-        println!("{} at Line {}.", token_str, token_with_pos.line);
+        eprintln!("{} at Line {}.", token_str, token_with_pos.line);
     }
     
 }

@@ -17,13 +17,13 @@ MINUS = { "-" }
 MUL = { "*" }
 DIV = { "/" }
 MOD = { "%" }
-ASSIGN = { "=" }
 EQ = { "==" }
 NEQ = { "!=" }
-LT = { "<" }
-GT = { ">" }
 LE = { "<=" }
 GE = { ">=" }
+LT = { "<" }
+GT = { ">" }
+ASSIGN = { "=" }
 NOT = { "!" }
 AND = { "&&" }
 OR = { "||" }
@@ -61,9 +61,9 @@ COMMENT = _{
 // 词法单元
 token = { 
     CONST | INT | VOID | IF | ELSE | WHILE | BREAK | CONTINUE | RETURN |
-    PLUS | MINUS | MUL | DIV | MOD | ASSIGN | EQ | NEQ | LT | GT | LE | GE | NOT | AND | OR |
+    PLUS | MINUS | MUL | DIV | MOD | EQ | NEQ | LE | GE | LT | GT | ASSIGN | NOT | AND | OR |
     L_PAREN | R_PAREN | L_BRACE | R_BRACE | L_BRACKT | R_BRACKT | COMMA | SEMICOLON |
-    IDENT | INTEGER_CONST
+    INTEGER_CONST | IDENT
 }
 
 // 程序由词法单元组成

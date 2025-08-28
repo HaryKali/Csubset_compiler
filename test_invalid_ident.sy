@@ -1,0 +1,5 @@
+int main() {
+    int x = 10;
+    int 2invalid = 20;  // 无效标识符
+    return 0;
+}
