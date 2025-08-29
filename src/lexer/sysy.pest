@@ -1,31 +1,4 @@
-//91分
-//NormalTest5.sy：100（All correct. Congratulations!）
-//NormalTest7.sy：100（All correct. Congratulations!）
-//NormalTest9.sy：100（All correct. Congratulations!）
-//NormalTest1.sy：100（All correct. Congratulations!）
-//NormalTest10.sy：94（Your correct output: 50, your extra output: 4, Ground truth output: 52）
-//NormalTest16.sy：96（Your correct output: 74, your extra output: 2, Ground truth output: 76）
-//NormalTest13.sy：100（All correct. Congratulations!）
-//NormalTest3.sy：100（All correct. Congratulations!）
-//NormalTest0.sy：100（All correct. Congratulations!）
-//NormalTest11.sy：95（Your correct output: 93, your extra output: 5, Ground truth output: 96）
-//NormalTest15.sy：96（Your correct output: 63, your extra output: 2, Ground truth output: 65）
-//NormalTest17.sy：100（All correct. Congratulations!）
-//NormalTest8.sy：100（All correct. Congratulations!）
-//NormalTest12.sy：95（Your correct output: 61, your extra output: 4, Ground truth output: 63）
-//NormalTest6.sy：100（All correct. Congratulations!）
-//NormalTest18.sy：100（All correct. Congratulations!）
-//NormalTest2.sy：100（All correct. Congratulations!）
-//NormalTest4.sy：99（Your correct output: 186, your extra output: 1, Ground truth output: 187）
-//NormalTest14.sy：100（All correct. Congratulations!）
-//HardTest3.sy：97（Your correct output: 390, your extra output: 11, Ground truth output: 397）
-//HardTest0.sy：25（Your correct output: 1, Ground truth output: 4）
-//HardTest5.sy：25（Your correct output: 1, Ground truth output: 4）
-//HardTest2.sy：50（Your correct output: 1, Ground truth output: 2）
-//HardTest1.sy：100（All correct. Congratulations!）
-//HardTest6.sy：100（All correct. Congratulations!）
-//HardTest7.sy：100（All correct. Congratulations!）
-//HardTest4.sy：100（All correct. Congratulations!）
+
 
 // 关键字
 CONST = { "const" }
@@ -68,7 +41,7 @@ SEMICOLON = { ";" }
 // 标识符规则：以下划线或字母开头，仅包含下划线、英文字母大小写、阿拉伯数字
 IDENT = { ("_" | ASCII_ALPHA) ~ ("_" | ASCII_ALPHANUMERIC)* }
 
-// 数字常量规则：十进制数、八进制数、十六进制数,要用10进制！！！
+// 数字常量规则：十进制数、八进制数、十六进制数
 INTEGER_CONST = { 
     "0x" ~ ASCII_HEX_DIGIT+ |
     "0X" ~ ASCII_HEX_DIGIT+ |

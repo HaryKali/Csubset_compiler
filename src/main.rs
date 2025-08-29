@@ -33,17 +33,16 @@ fn main() {
         }
     };
     
-    while let Some(token_with_pos) = lexer.next() {
-        let token_str = token_with_pos.token.to_string();
-        eprintln!("{} at Line {}.", token_str, token_with_pos.line);
-    }
-    
-
     if lexer.has_errors() {
         for error in lexer.errors() {
             eprintln!("Error type A at Line {}: {}", error.line, error.message);
         }
         process::exit(1);
+    }
+    
+    while let Some(token_with_pos) = lexer.next() {
+        let token_str = token_with_pos.token.to_string();
+        eprintln!("{} at Line {}.", token_str, token_with_pos.line);
     }
     
 }
