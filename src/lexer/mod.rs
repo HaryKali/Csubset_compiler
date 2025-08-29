@@ -339,7 +339,7 @@ impl Token {
             
             Token::Ident(name) => format!("IDENT {}", name),
             Token::IntegerConst(value) => {
-                // 处理八进制和十六进制数字，转换为十进制
+                
                 if value.starts_with("0x") || value.starts_with("0X") {
                     if let Ok(num) = i64::from_str_radix(&value[2..], 16) {
                         format!("INTEGER_CONST {}", num)

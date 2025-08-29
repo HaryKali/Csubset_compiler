@@ -1,0 +1,20 @@
+int main() {
+    int a = 0;
+    int b = 1;
+    int c = 42;
+    int d = 123;
+    
+    int e = 00;
+    int f = 02;
+    int g = 077;
+    int h = 0123;
+    
+    int i = 0x0;
+    int j = 0x1;
+    int k = 0x1A;
+    int l = 0xFF;
+    int m = 0X00;
+    int n = 0XFF;
+    
+    return 0;
+}

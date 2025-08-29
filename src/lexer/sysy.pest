@@ -69,14 +69,25 @@ COMMA = { "," }
 SEMICOLON = { ";" }
 
 // 标识符规则：以下划线或字母开头，仅包含下划线、英文字母大小写、阿拉伯数字
+
+//试一下用优先级？？？这里或许是00这类东西的问题？
 IDENT = { ("_" | ASCII_ALPHA) ~ ("_" | ASCII_ALPHANUMERIC)* }
 
-// 数字常量规则：十进制数、八进制数、十六进制数
+HEX_CONST = { "0x" ~ ASCII_HEX_DIGIT+ | "0X" ~ ASCII_HEX_DIGIT+ }
+
+
+OCT_CONST = { "0" ~ ASCII_OCT_DIGIT+ }
+
+
+DEC_CONST = { ASCII_NONZERO_DIGIT ~ ASCII_DIGIT* | "0" }
+
+
 INTEGER_CONST = { 
-    "0x" ~ ASCII_HEX_DIGIT+ |
-    "0X" ~ ASCII_HEX_DIGIT+ |
-    "0" ~ ASCII_OCT_DIGIT* |
-    ASCII_NONZERO_DIGIT ~ ASCII_DIGIT*
+    "0x" ~ ASCII_HEX_DIGIT+ | 
+    "0X" ~ ASCII_HEX_DIGIT+ | 
+    "0" ~ ASCII_OCT_DIGIT+ | 
+    ASCII_NONZERO_DIGIT ~ ASCII_DIGIT* | 
+    "0" 
 }
 
 // 空白字符
