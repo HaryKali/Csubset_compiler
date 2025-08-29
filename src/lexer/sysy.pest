@@ -1,4 +1,34 @@
+//第二次测试84分
+//NormalTest5.sy：100（All correct. Congratulations!）
+//NNormalTest7.sy：100（All correct. Congratulations!）
+//NNormalTest9.sy：100（All correct. Congratulations!）
+//NNormalTest1.sy：100（All correct. Congratulations!）
+//NNormalTest10.sy：94（Your correct output: 50, your extra output: 4, Ground truth output: 52）
+//NNormalTest16.sy：96（Your correct output: 74, your extra output: 2, Ground truth output: 76）
+//NNormalTest13.sy：100（All correct. Congratulations!）
+//NNormalTest3.sy：100（All correct. Congratulations!）
+//NNormalTest0.sy：0（Your output contains ground truth but also contains 9 extra incorrect output）
+//NNormalTest11.sy：95（Your correct output: 93, your extra output: 5, Ground truth output: 96）
+//NNormalTest15.sy：96（Your correct output: 63, your extra output: 2, Ground truth output: 65）
+//NNormalTest17.sy：100（All correct. Congratulations!）
+//NNormalTest8.sy：100（All correct. Congratulations!）
+//NNormalTest12.sy：95（Your correct output: 61, your extra output: 4, Ground truth output: 63）
+//NNormalTest6.sy：100（All correct. Congratulations!）
+//NNormalTest18.sy：100（All correct. Congratulations!）
+//NNormalTest2.sy：100（All correct. Congratulations!）
+//NNormalTest4.sy：99（Your correct output: 186, your extra output: 1, Ground truth output: 187）
+//NNormalTest14.sy：100（All correct. Congratulations!）
+//NHardTest3.sy：97（Your correct output: 390, your extra output: 11, Ground truth output: 397）
+//NHardTest0.sy：0（Your correct output: 1, your extra output: 2890, Ground truth output: 4）
+//NHardTest5.sy：0（Your correct output: 1, your extra output: 7138, Ground truth output: 4）
+//NHardTest2.sy：0（Your correct output: 1, your extra output: 20, Ground truth output: 2）
+//NHardTest1.sy：100（All correct. Congratulations!）
+//NHardTest6.sy：100（All correct. Congratulations!）
+//NHardTest7.sy：100（All correct. Congratulations!）
+//NHardTest4.sy：100（All correct. Congratulations!）
 
+
+//可能是8进制出现了错误？？？
 
 // 关键字
 CONST = { "const" }

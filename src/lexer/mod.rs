@@ -1,3 +1,6 @@
+
+
+
 use pest::{iterators::Pair, Parser, error::Error as PestError};
 use pest_derive::Parser;
 
@@ -84,22 +87,21 @@ impl Lexer {
                                         tokens.push(token_with_pos);
                                     }
                                     Rule::WHITESPACE | Rule::COMMENT => {
-                                        // 忽略空白字符和注释
+                                       
                                     }
+
                                     _ => {
-                                        // 处理其他规则
                                     }
                                 }
                             }
                         }
                         _ => {
-                            // 处理其他规则
                         }
                     }
                 }
             }
             Err(pest_error) => {
-                // 处理词法错误
+                // 已经使用过的方法：报错后不直接离开，而是继续走，似乎不是问题所在
                 let (line, column) = match pest_error.location {
                     pest::error::InputLocation::Pos(pos) => {
                         let mut line = 1;
